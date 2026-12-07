@@ -1,0 +1,34 @@
+{
+  "category": {
+    "type": "choice",
+    "instructions": "Which marketplace category does this listing belong to?",
+    "criteria": {
+      "electronics": "Phones, computers, and other electronics",
+      "apparel": "Clothing, shoes, and accessories",
+      "home": "Furniture, kitchenware, and home goods",
+      "other": "Anything else or unclear"
+    }
+  },
+  "prohibited": {
+    "type": "noul",
+    "instructions": "Is the listing offering a prohibited or counterfeit item?",
+    "criteria": {
+      "true": "Prohibited, counterfeit, or clearly not as described",
+      "false": "Legitimate item"
+    }
+  },
+  "spam": {
+    "type": "score",
+    "instructions": "How likely is this listing a scam or spam?",
+    "criteria": [
+      "Looks like a normal listing",
+      "Slightly unusual, but plausible",
+      "Strong scam signals",
+      "Unmistakable scam or spam"
+    ]
+  },
+  "human_review": {
+    "type": "noul",
+    "instructions": "Should a human moderator review this listing before it stays published?"
+  }
+}
