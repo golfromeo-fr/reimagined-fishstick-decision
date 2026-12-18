@@ -92,11 +92,12 @@ not a statement of what your plan deducts.
 The list price pins the token↔USD side but not the Credits↔token side — Credits consumed per
 decision-model call are only visible in the console (My Subscriptions → usage details). Two anchors:
 
-- **Parity estimate:** at regular Lite pricing a Credit costs $0.0006. If a Credit converts to
-  list-price usage at face value, 10,000 Credits ≈ $6 of list usage ≈ **143M input tokens** —
-  roughly **180,000 moderation-sized calls** (~800 tokens) or **48,000 screenshot claims**
-  (~3,000 tokens) per month. On a $3 new-user plan that is an effective **$0.021/1M tokens**, half
-  of pay-as-you-go.
+- **Parity estimate:** Lite — the worst tier — sells Credits at $0.0003 each ($6 per 20,000;
+  Essential/Standard/Pro give ~1.3–1.4× more list value per Credit). If a Credit converts to
+  list-price usage at face value, 10,000 Credits ≈ $3 of list usage ≈ **71M input tokens** —
+  roughly **90,000 moderation-sized calls** (~800 tokens) or **24,000 screenshot claims**
+  (~3,000 tokens) per month. At parity the effective rate equals pay-as-you-go ($0.042/1M), so any
+  real discount depends on the unpublished per-model Credits schedule.
 - **Empirical check:** make one call, read the Credits it consumed in the console, and compute
   `plan Credits ÷ Credits per call` = calls per month. This is the exact number; the parity
   estimate above is only a prior.
