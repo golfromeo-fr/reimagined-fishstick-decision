@@ -117,6 +117,11 @@ class SmallHelpersTests(unittest.TestCase):
         self.assertEqual(decision.num(125), "125")
         self.assertEqual(decision.num("x"), "x")
 
+    def test_estimate_cost(self):
+        self.assertEqual(decision.estimate_cost(793), "$0.000033")
+        self.assertEqual(decision.estimate_cost(1_000_000), "$0.042000")
+        self.assertIsNone(decision.estimate_cost(None))
+
     def test_format_error_json(self):
         text = decision.format_error(400, json.dumps(support.ERROR_RESPONSE))
         self.assertIn("ASSET_UNREFERENCED", text)
@@ -183,6 +188,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("department [choice]", result.stdout)
         self.assertIn("P(yes)", result.stdout)
         self.assertIn("input_tokens=", result.stdout)
+        self.assertIn("est_cost=$0.000005", result.stdout)   # 125 tokens at $0.042/1M
 
     def test_http_error_is_reported_cleanly(self):
         with support.MockDecisionServer(support.ERROR_RESPONSE, status=400) as server:

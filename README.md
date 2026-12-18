@@ -70,9 +70,22 @@ environment variables win.
 ## Reading the output
 
 The scenario prints, per question: the model's answer with its confidence, a plain-language reading
-of the numbers, and (for `score`) the level distribution. It then runs a small threshold policy
-(first matching rule wins) and shows how far the decisive number is from the threshold that fired —
-so you can see not just the verdict, but how borderline it was.
+of the numbers, and (for `score` questions) the level distribution. It then runs a small threshold
+policy (first matching rule wins) and shows how far the decisive number is from the threshold that
+fired — so you can see not just the verdict, but how borderline it was.
+
+## Cost
+
+The decision model's list price is **$0.042 per 1M input tokens**, and only input is metered — there
+is no output price because the model generates no text
+([model market](https://modelstudio.console.alibabacloud.com/ap-southeast-1/model/market)). For
+comparison, chat models bill input *and* generated output (e.g. Qwen4-Max $1.5/$4.5 per 1M). A
+typical moderation call (~800 tokens) is about $0.00003 at list price.
+
+On the Token Plan, calls deduct **Credits** instead of USD, and the Credits per call are dynamically
+determined — the console's usage details show actual consumption. The `est_cost` figures in this
+toolkit are therefore list-price equivalents: a benchmark for how cheap structured decisions are,
+not a statement of what your plan deducts.
 
 ## Tests
 

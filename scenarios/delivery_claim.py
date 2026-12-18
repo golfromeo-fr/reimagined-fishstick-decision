@@ -272,9 +272,11 @@ def main(argv=None):
     print(f"\n  verdict  {action} ({'rule ' + str(fired) if fired else 'default'}) — {why}")
     print(f"           {margin_note(fired, answers)}")
 
-    model_view = answers["signed"]["noul"]
     usage = response.get("usage") or {}
-    print(f"\n  cost {usage.get('input_tokens')} in-tokens · {response['latency_ms']} ms · "
+    tokens = usage.get("input_tokens")
+    cost = decision.estimate_cost(tokens)
+    cost_text = f" · ≈{cost} at list" if cost else ""
+    print(f"\n  cost {tokens} in-tokens{cost_text} · {response['latency_ms']} ms · "
           f"{response['request_id']}")
     print("  rerun with --seed N for a fresh ticket · --order-image/--tracking-image for your own screenshots")
     return 0

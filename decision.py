@@ -48,6 +48,8 @@ DEFAULT_ENDPOINT = (
 DEFAULT_MODEL = "decision-model"
 MAX_QUESTIONS = 16
 IMAGE_MIME_TYPES = ("image/jpeg", "image/png", "image/webp")
+# decision-model list price (pay-as-you-go model market): input only, no output billing.
+PRICE_PER_1M_INPUT = 0.042
 
 DEMO = {
     "model": DEFAULT_MODEL,
@@ -266,6 +268,13 @@ def num(value) -> str:
     return f"{value:.6g}" if isinstance(value, (int, float)) else str(value)
 
 
+def estimate_cost(input_tokens) -> str | None:
+    """USD string at the list price; None when input_tokens is missing."""
+    if isinstance(input_tokens, (int, float)):
+        return f"${input_tokens * PRICE_PER_1M_INPUT / 1_000_000:.6f}"
+    return None
+
+
 def format_probabilities(probabilities: dict, labels: dict | None = None) -> str:
     parts = []
     for key, probability in probabilities.items():
@@ -309,6 +318,12 @@ def render(result: dict) -> str:
         f"latency_ms={num(result.get('latency_ms'))} "
         f"request_id={result.get('request_id')}"
     )
+    cost = estimate_cost(usage.get("input_tokens"))
+    if cost:
+        lines.append(
+            f"est_cost={cost} at ${PRICE_PER_1M_INPUT}/1M list price "
+            f"(Token Plan deducts Credits instead)"
+        )
     return "\n".join(lines)
 
 

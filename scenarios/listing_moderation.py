@@ -275,8 +275,9 @@ def main(argv=None):
     agrees = (model_view >= 0.5) == (action != "AUTO_APPROVE")
     print(f"\n  model said human_review={model_view:.3f}, "
           f"{'agrees with' if agrees else 'disagrees with'} the policy; thresholds stay ours")
-    print(f"  cost {response['usage']['input_tokens']} in-tokens · {response['latency_ms']} ms · "
-          f"{response['request_id']}")
+    tokens = response["usage"]["input_tokens"]
+    print(f"  cost {tokens} in-tokens · ≈{decision.estimate_cost(tokens)} at list · "
+          f"{response['latency_ms']} ms · {response['request_id']}")
     print(f"  rerun for a fresh variant · --id {listing['listing_id']} replays the base listing\n")
     return 0
 
