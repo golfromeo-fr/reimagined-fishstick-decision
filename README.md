@@ -87,6 +87,20 @@ determined — the console's usage details show actual consumption. The `est_cos
 toolkit are therefore list-price equivalents: a benchmark for how cheap structured decisions are,
 not a statement of what your plan deducts.
 
+### What does a Credit buy?
+
+The list price pins the token↔USD side but not the Credits↔token side — Credits consumed per
+decision-model call are only visible in the console (My Subscriptions → usage details). Two anchors:
+
+- **Parity estimate:** at regular Lite pricing a Credit costs $0.0006. If a Credit converts to
+  list-price usage at face value, 10,000 Credits ≈ $6 of list usage ≈ **143M input tokens** —
+  roughly **180,000 moderation-sized calls** (~800 tokens) or **48,000 screenshot claims**
+  (~3,000 tokens) per month. On a $3 new-user plan that is an effective **$0.021/1M tokens**, half
+  of pay-as-you-go.
+- **Empirical check:** make one call, read the Credits it consumed in the console, and compute
+  `plan Credits ÷ Credits per call` = calls per month. This is the exact number; the parity
+  estimate above is only a prior.
+
 ## Tests
 
 ```bash
