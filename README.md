@@ -12,7 +12,8 @@ latency independent of answer length.
 |---|---|
 | `decision.py` | CLI: one POST to the System One endpoint with a `state` and typed `questions` |
 | `scenarios/listing_moderation.py` | Guided scenario: moderate a marketplace listing (random pool, varied reruns, seeds) |
-| `start.sh` | Launcher: `./start.sh` (scenario), `./start.sh decision ...` (raw CLI) |
+| `scenarios/delivery_claim.py` | Guided scenario: settle a delivery claim from two screenshots (image `assets`) |
+| `start.sh` | Launcher: `./start.sh` (moderation), `./start.sh claim` (delivery claim), `./start.sh decision ...` (raw CLI) |
 
 Requires Python 3.9+ and `curl`-free stdlib only — no packages to install.
 
@@ -51,6 +52,7 @@ environment variables win.
 
 ```bash
 ./start.sh                          # random listing, full walkthrough
+./start.sh claim                    # delivery-claim scenario (two screenshots)
 ./start.sh -q                       # verdict line only
 ./start.sh --seed 7                 # reproducible run
 ./start.sh --id L-90412             # replay a specific listing

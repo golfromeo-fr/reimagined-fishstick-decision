@@ -60,6 +60,31 @@ SCENARIO_RESPONSE = {
     "latency_ms": 12.5,
 }
 
+# Canned response matching scenarios/delivery_claim.py QUESTIONS.
+CLAIM_RESPONSE = {
+    "model": "decision-model",
+    "request_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "answers": {
+        "order_status": {
+            "type": "choice", "choice": "completed", "confidence": 0.95,
+            "probabilities": {"completed": 0.95, "pending_delivery": 0.04, "other": 0.01},
+        },
+        "signed": {"type": "noul", "noul": 0.97},
+        "payout_risk": {
+            "type": "score", "score": 0.20, "confidence": 0.85,
+            "legend": {
+                "0": "Evidence consistent, payout can be released",
+                "1": "Mostly consistent, spot-check advisable",
+                "2": "Insufficient evidence, manual review needed",
+                "3": "Evidence contradicts the claim, do not pay out",
+            },
+            "probabilities": {"0": 0.8, "1": 0.12, "2": 0.05, "3": 0.03},
+        },
+    },
+    "usage": {"input_tokens": 2990},
+    "latency_ms": 300.0,
+}
+
 # Error payload copied from the API reference's ASSET_UNREFERENCED example.
 ERROR_RESPONSE = {
     "code": "InvalidParameter",
